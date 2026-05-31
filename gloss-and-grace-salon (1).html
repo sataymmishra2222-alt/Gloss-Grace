@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gloss &amp; Grace — Professional Beauty &amp; Makeup Services</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23C9837A'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='serif' font-weight='bold'%3EG%3C/text%3E%3C/svg%3E"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF6F1;
+      --warm: #F0E8DC;
+      --rose: #C9837A;
+      --rose-dark: #A5635B;
+      --gold: #C4A35A;
+      --ink: #1E1612;
+      --muted: #7A6E68;
+      --section-gap: 100px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 60px;
+      background: rgba(250,246,241,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196,163,90,0.15);
+      transition: padding 0.3s;
+    }
+    .logo-wrap {
+      display: flex; align-items: center; gap: 11px;
+      text-decoration: none; color: var(--ink);
+    }
+    .logo-icon { width: 38px; height: 38px; flex-shrink: 0; }
+    .logo-wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem; font-weight: 600;
+      letter-spacing: 0.05em; line-height: 1;
+    }
+    .logo-wordmark span { color: var(--rose); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rose); }
+    .nav-cta {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 12px 28px;
+      background: var(--rose); color: #fff;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--rose-dark); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 60px 60px;
+      gap: 60px;
+    }
+    .hero-text { animation: fadeUp 0.9s ease both; }
+    .hero-tag {
+      display: inline-block; font-size: 0.72rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--gold);
+      border: 1px solid var(--gold); padding: 6px 16px; margin-bottom: 28px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--ink); margin-bottom: 24px;
+    }
+    .hero-title em { font-style: italic; color: var(--rose); }
+    .hero-desc {
+      font-size: 1rem; line-height: 1.8; color: var(--muted);
+      max-width: 420px; margin-bottom: 44px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 15px 38px; background: var(--rose); color: #fff;
+      font-family: 'Jost', sans-serif; font-size: 0.8rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: background 0.2s, transform 0.15s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--rose-dark); transform: translateY(-2px); }
+    .btn-outline {
+      padding: 14px 38px; background: transparent;
+      border: 1px solid var(--ink); color: var(--ink);
+      font-family: 'Jost', sans-serif; font-size: 0.8rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--rose); color: var(--rose); }
+    .hero-visual {
+      animation: fadeUp 0.9s 0.2s ease both;
+      position: relative;
+    }
+    .hero-img-wrap {
+      position: relative; aspect-ratio: 3/4; overflow: hidden;
+      background: linear-gradient(135deg, #E8D5C4 0%, #D4A8A0 50%, #C9837A 100%);
+    }
+    .hero-img-wrap::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(255,255,255,0.15)'/%3E%3C/svg%3E");
+    }
+    .hero-img-inner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; color: rgba(255,255,255,0.85);
+    }
+    .hero-img-inner svg { width: 80px; height: 80px; opacity: 0.6; margin-bottom: 16px; }
+    .hero-img-inner span { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; letter-spacing: 0.1em; }
+
+    /* ── STRIP ── */
+    .strip {
+      background: var(--ink); color: rgba(255,255,255,0.6);
+      padding: 16px 0; overflow: hidden;
+    }
+    .strip-track {
+      display: flex; gap: 64px; white-space: nowrap;
+      animation: scroll 22s linear infinite;
+      font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase;
+    }
+    .strip-track span::before { content: '✦ '; color: var(--gold); }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTION COMMON ── */
+    section { padding: var(--section-gap) 60px; }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px; display: block;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      font-weight: 300; line-height: 1.15; margin-bottom: 20px;
+    }
+    .section-sub {
+      font-size: 0.95rem; line-height: 1.8; color: var(--muted); max-width: 520px;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--warm); }
+    .services-head { text-align: center; margin-bottom: 64px; }
+    .services-head .section-sub { margin: 0 auto; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2px;
+    }
+    .service-card {
+      background: var(--cream); padding: 44px 36px;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .service-card:hover { transform: translateY(-6px); }
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--rose); transform: scaleX(0);
+      transform-origin: left; transition: transform 0.3s;
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon {
+      width: 52px; height: 52px; margin-bottom: 24px;
+      background: var(--warm); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600; margin-bottom: 12px;
+    }
+    .service-desc { font-size: 0.88rem; line-height: 1.75; color: var(--muted); margin-bottom: 24px; }
+    .service-price {
+      font-size: 0.8rem; letter-spacing: 0.1em;
+      color: var(--rose); text-transform: uppercase;
+    }
+
+    /* ── ABOUT ── */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-visual {
+      position: relative; height: 540px;
+    }
+    .about-img1 {
+      position: absolute; top: 0; left: 0; width: 75%; height: 80%;
+      background: linear-gradient(135deg, #D4B8A8, #C9837A);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-img2 {
+      position: absolute; bottom: 0; right: 0; width: 55%; height: 55%;
+      background: linear-gradient(135deg, #E8D5C4, #D4A8A0);
+      border: 6px solid var(--cream);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .img-placeholder { color: rgba(255,255,255,0.7); font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; letter-spacing: 0.1em; text-align: center; padding: 20px; }
+    .about-exp {
+      position: absolute; top: 30%; right: -20px;
+      background: var(--ink); color: #fff;
+      padding: 20px 24px; text-align: center;
+    }
+    .about-exp .n { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--gold); }
+    .about-exp .t { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+    .about-features { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+    .feature { display: flex; gap: 16px; align-items: flex-start; }
+    .feature-dot { width: 8px; height: 8px; background: var(--rose); border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+    .feature-text h4 { font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; }
+    .feature-text p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── TEAM ── */
+    .team { background: var(--ink); color: #fff; }
+    .team .section-title { color: #fff; }
+    .team-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; flex-wrap: wrap; gap: 24px; }
+
+    /* Single artist layout */
+    .team-solo-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 64px;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .team-card-solo { position: relative; overflow: hidden; }
+    .team-photo-solo {
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #3a2e2a 0%, #5a3e38 50%, #7a4e48 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .team-photo-solo::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(30,22,18,0.85) 0%, transparent 55%);
+    }
+    .team-photo-inner-solo { color: rgba(255,255,255,0.25); font-size: 5rem; }
+    .team-info-solo {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 28px; z-index: 1;
+    }
+    .team-name-solo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 600; color: #fff;
+    }
+    .team-role-solo {
+      font-size: 0.75rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold); margin-top: 6px;
+    }
+    .team-bio-panel { }
+    .team-bio-label {
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 20px; display: block;
+    }
+    .team-bio-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 300; line-height: 1.2;
+      color: #fff; margin-bottom: 20px;
+    }
+    .team-bio-title em { font-style: italic; color: var(--rose); }
+    .team-bio-text {
+      font-size: 0.92rem; line-height: 1.85; color: rgba(255,255,255,0.55);
+      margin-bottom: 32px;
+    }
+    .team-skills {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px;
+    }
+    .skill-tag {
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      border: 1px solid rgba(196,163,90,0.35); color: var(--gold);
+      padding: 6px 16px;
+    }
+    .team-divider {
+      width: 48px; height: 1px; background: var(--rose);
+      margin-bottom: 32px;
+    }
+
+    /* ── GALLERY ── */
+    .gallery-head { text-align: center; margin-bottom: 56px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 260px 260px;
+      gap: 8px;
+    }
+    .gallery-item {
+      overflow: hidden; position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:first-child { grid-row: 1 / 3; }
+    .gallery-item-inner {
+      width: 100%; height: 100%;
+      transition: transform 0.5s;
+    }
+    .gallery-item:hover .gallery-item-inner { transform: scale(1.05); }
+    .g1 { background: linear-gradient(135deg, #E8D0C0, #C9837A); }
+    .g2 { background: linear-gradient(135deg, #D4C4B0, #B8957A); }
+    .g3 { background: linear-gradient(135deg, #E0C8B8, #D4A090); }
+    .g4 { background: linear-gradient(135deg, #C8B8A8, #A88878); }
+    .g5 { background: linear-gradient(135deg, #DCC8B8, #C4907A); }
+    .gallery-label {
+      position: absolute; bottom: 16px; left: 16px;
+      background: rgba(30,22,18,0.7); color: #fff;
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 6px 14px; pointer-events: none;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews-section { background: var(--ink); color: #fff; }
+    .reviews-section .section-title { color: #fff; }
+    .reviews-head { text-align: center; margin-bottom: 60px; }
+    .reviews-head .section-sub { color: rgba(255,255,255,0.5); margin: 0 auto; }
+
+    .review-form-card {
+      max-width: 640px; margin: 0 auto 68px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      padding: 48px 52px;
+    }
+    .review-form-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; color: #fff; margin-bottom: 32px;
+    }
+    .review-form-card .form-group { margin-bottom: 22px; }
+    .review-form-card .form-group label {
+      display: block; font-size: 0.72rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 9px;
+    }
+    .review-form-card .form-group input,
+    .review-form-card .form-group textarea {
+      width: 100%; padding: 13px 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      font-family: 'Jost', sans-serif; font-size: 0.9rem;
+      color: #fff; outline: none; transition: border-color 0.2s;
+      appearance: none;
+    }
+    .review-form-card .form-group input::placeholder,
+    .review-form-card .form-group textarea::placeholder { color: rgba(255,255,255,0.22); }
+    .review-form-card .form-group input:focus,
+    .review-form-card .form-group textarea:focus { border-color: var(--rose); }
+    .review-form-card .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .star-rating-wrap { margin-bottom: 22px; }
+    .star-rating-label {
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45); margin-bottom: 10px; display: block;
+    }
+    .star-row { display: flex; gap: 6px; }
+    .star-btn {
+      background: none; border: none; cursor: pointer;
+      font-size: 1.8rem; color: rgba(255,255,255,0.18);
+      transition: color 0.15s, transform 0.15s; padding: 0 1px;
+      line-height: 1;
+    }
+    .star-btn:hover,
+    .star-btn.lit { color: var(--gold); }
+    .star-btn.lit { transform: scale(1.08); }
+
+    .review-submit-btn {
+      width: 100%; padding: 15px;
+      background: var(--rose); color: #fff; border: none;
+      font-family: 'Jost', sans-serif; font-size: 0.8rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .review-submit-btn:hover { background: var(--rose-dark); }
+
+    .reviews-display { max-width: 1000px; margin: 0 auto; }
+    .reviews-empty {
+      text-align: center; padding: 52px 24px;
+      border: 1px dashed rgba(255,255,255,0.1);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-style: italic;
+      color: rgba(255,255,255,0.3);
+    }
+    .reviews-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .review-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 36px 32px;
+      transition: border-color 0.3s;
+      animation: fadeUp 0.45s ease both;
+    }
+    .review-card:hover { border-color: rgba(201,131,122,0.4); }
+    .review-card .stars {
+      color: var(--gold); font-size: 0.95rem; letter-spacing: 3px; margin-bottom: 18px;
+    }
+    .review-card-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem; font-style: italic; line-height: 1.72;
+      color: rgba(255,255,255,0.85); margin-bottom: 26px;
+    }
+    .review-author-row { display: flex; align-items: center; gap: 13px; }
+    .review-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--rose); display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: #fff; flex-shrink: 0;
+    }
+    .review-author-name { font-size: 0.88rem; font-weight: 500; color: #fff; }
+    .review-author-date { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 2px; }
+
+    /* ── BOOKING ── */
+    .booking { background: var(--warm); }
+    .booking-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; }
+    .booking-form {
+      background: var(--cream); padding: 48px;
+      box-shadow: 0 24px 64px rgba(30,22,18,0.08);
+    }
+    .booking-form h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem; margin-bottom: 36px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block; font-size: 0.73rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 13px 16px;
+      border: 1px solid #E0D8D0; background: #fff;
+      font-family: 'Jost', sans-serif; font-size: 0.9rem; color: var(--ink);
+      outline: none; transition: border-color 0.2s;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--rose); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-submit {
+      width: 100%; padding: 16px;
+      background: var(--rose); color: #fff; border: none;
+      font-family: 'Jost', sans-serif; font-size: 0.8rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.2s;
+      margin-top: 8px;
+    }
+    .form-submit:hover { background: var(--rose-dark); }
+    .booking-info { padding-top: 8px; }
+    .booking-hours { margin-top: 40px; }
+    .hours-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 20px; }
+    .hours-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #E0D8D0; font-size: 0.88rem; color: var(--muted); }
+    .hours-row span:first-child { color: var(--ink); font-weight: 500; }
+    .contact-items { margin-top: 36px; display: flex; flex-direction: column; gap: 18px; }
+    .contact-item { display: flex; gap: 14px; align-items: center; font-size: 0.9rem; color: var(--muted); }
+    .contact-item .icon { width: 40px; height: 40px; background: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #140E0B; color: rgba(255,255,255,0.5);
+      padding: 72px 60px 36px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 56px; }
+    .footer-logo-wrap { display: flex; align-items: center; gap: 11px; text-decoration: none; margin-bottom: 16px; }
+    .footer-logo-wordmark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600; letter-spacing: 0.05em;
+      color: #fff; line-height: 1;
+    }
+    .footer-logo-wordmark span { color: var(--rose); }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.8; max-width: 280px; }
+    .footer-col h5 { font-size: 0.73rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a { font-size: 0.88rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--rose); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.78rem; }
+    .footer-social { display: flex; gap: 16px; }
+    .social-link { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: border-color 0.2s, color 0.2s; }
+    .social-link:hover { border-color: var(--rose); color: var(--rose); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+      .nav-links, .nav-cta { display: none; }
+      section { padding: 64px 24px; }
+      .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+      .hero-visual { display: none; }
+      .about { grid-template-columns: 1fr; }
+      .about-visual { display: none; }
+      .booking-wrap { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-row: auto; }
+      .team-solo-layout { grid-template-columns: 1fr; max-width: 380px; }
+      .review-form-card { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo-wrap">
+    <svg class="logo-icon" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="19" cy="19" r="18.5" fill="#C9837A" stroke="#C9837A" stroke-width="0.5"/>
+      <path d="M11.5 19.5c0-4.142 3.358-7.5 7.5-7.5s7.5 3.358 7.5 7.5v1.5H22v-1.5a3 3 0 10-6 0v7a3 3 0 006 0v-1h-2.5v-2.5H26.5v3.5c0 4.142-3.358 7.5-7.5 7.5s-7.5-3.358-7.5-7.5v-7z" fill="white"/>
+    </svg>
+    <span class="logo-wordmark">Gloss &amp; <span>Grace</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#booking">Book</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-tag">✦ Premium Beauty Experience</div>
+    <h1 class="hero-title">
+      Reveal Your<br/>
+      <em>Natural</em><br/>
+      Radiance
+    </h1>
+    <p class="hero-desc">Where artistry meets luxury. We craft transformative beauty experiences tailored to you — because every face tells a story worth celebrating.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">Book Appointment</a>
+      <a href="#services" class="btn-outline">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <div class="hero-img-inner">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="28" r="16" stroke="white" stroke-width="1.5"/>
+          <path d="M16 70c0-13.255 10.745-24 24-24s24 10.745 24 24" stroke="white" stroke-width="1.5"/>
+          <path d="M32 28c0-4.418 3.582-8 8-8" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Your Photo Here</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-track">
+    <span>Bridal Makeup</span><span>Hair Styling</span><span>Skin Treatments</span>
+    <span>Nail Art</span><span>Threading</span><span>Facials</span>
+    <span>Waxing</span><span>Eyelash Extensions</span><span>Keratin</span>
+    <span>Bridal Makeup</span><span>Hair Styling</span><span>Skin Treatments</span>
+    <span>Nail Art</span><span>Threading</span><span>Facials</span>
+    <span>Waxing</span><span>Eyelash Extensions</span><span>Keratin</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services reveal" id="services">
+  <div class="services-head">
+    <span class="section-label">What We Offer</span>
+    <h2 class="section-title">Our Premium Services</h2>
+    <p class="section-sub">Each service is delivered with expert precision, premium products, and a personal touch that makes you feel truly special.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">💄</div>
+      <div class="service-name">Makeup &amp; Beauty</div>
+      <p class="service-desc">From everyday glam to bridal elegance. Our makeup artists blend artistry with your unique features for a flawless finish.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✂️</div>
+      <div class="service-name">Hair Styling</div>
+      <p class="service-desc">Cuts, color, balayage, keratin treatments and more. Your hair, transformed by our master stylists with premium products.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌿</div>
+      <div class="service-name">Skin Treatments</div>
+      <p class="service-desc">Advanced facials, clean-ups, and skin therapies using luxury products. Radiate from the inside out with our skin experts.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💅</div>
+      <div class="service-name">Nail Art &amp; Care</div>
+      <p class="service-desc">Manicures, pedicures, gel extensions, and intricate nail art. Beautiful nails, every time, with safe hygienic practices.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👰</div>
+      <div class="service-name">Bridal Packages</div>
+      <p class="service-desc">Complete bridal makeover packages — from pre-bridal skincare to the big day look. Your dream wedding look, perfected.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Threading &amp; Waxing</div>
+      <p class="service-desc">Precise eyebrow shaping, full-body waxing with gentle wax formulas for smooth, long-lasting results.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <div class="service-name">Salon Training</div>
+      <p class="service-desc">Professional beauty training courses for aspiring artists. Learn makeup, hair, skin, and nail techniques directly from DeeKsha Singh at Gloss &amp; Grace.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <div class="about-visual">
+    <div class="about-img1"><div class="img-placeholder">Our Studio Space</div></div>
+    <div class="about-img2"><div class="img-placeholder">Expert Artistry</div></div>
+    <div class="about-exp"><div class="n">✦</div><div class="t">Gloss &amp; Grace</div></div>
+  </div>
+  <div class="about-text">
+    <span class="section-label">Our Story</span>
+    <h2 class="section-title">Beauty Is Our<br/><em>Passion</em></h2>
+    <p class="section-sub">Gloss &amp; Grace was born from a simple belief — every person deserves to feel beautiful. We combine traditional beauty wisdom with modern techniques to deliver experiences that go beyond the surface.</p>
+    <div class="about-features">
+      <div class="feature">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <h4>Certified &amp; Experienced Artist</h4>
+          <p>Our professional is certified with years of experience in top salons, bringing expertise and passion to every appointment.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <h4>Premium Products Only</h4>
+          <p>We use only trusted, dermatologist-approved brands. Your skin's health is our priority.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-dot"></div>
+        <div class="feature-text">
+          <h4>Hygienic &amp; Safe Environment</h4>
+          <p>Every tool is sterilized before use. We maintain the highest standards of cleanliness.</p>
+        </div>
+      </div>
+    </div>
+    <a href="#booking" class="btn-primary" style="margin-top:36px;display:inline-block;">Book a Session</a>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team reveal" id="team">
+  <div class="team-head">
+    <div>
+      <span class="section-label" style="color:var(--gold)">Meet the Expert</span>
+      <h2 class="section-title">Your Beauty Artist</h2>
+    </div>
+    <a href="#booking" class="btn-primary">Book with DeeKsha</a>
+  </div>
+  <div class="team-solo-layout">
+    <div class="team-card-solo">
+      <div class="team-photo-solo">
+        <div class="team-photo-inner-solo">👩</div>
+      </div>
+      <div class="team-info-solo">
+        <div class="team-name-solo">DeeKsha Singh</div>
+        <div class="team-role-solo">Lead Beauty Artist</div>
+      </div>
+    </div>
+    <div class="team-bio-panel">
+      <span class="team-bio-label">About the Artist</span>
+      <div class="team-divider"></div>
+      <h3 class="team-bio-title">Where Skill Meets<br/><em>Artistry</em></h3>
+      <p class="team-bio-text">DeeKsha Singh is the heart and soul of Gloss &amp; Grace. With a deep passion for beauty and a meticulous eye for detail, she transforms every client's vision into reality. Whether it's a bridal look, a bold new hair colour, or a relaxing skin treatment, DeeKsha ensures each appointment is a truly personal and memorable experience.</p>
+      <div class="team-skills">
+        <span class="skill-tag">Bridal Makeup</span>
+        <span class="skill-tag">Hair Styling</span>
+        <span class="skill-tag">Skin Treatments</span>
+        <span class="skill-tag">Nail Art</span>
+        <span class="skill-tag">Keratin</span>
+        <span class="skill-tag">Balayage</span>
+      </div>
+      <a href="#booking" class="btn-primary">Reserve Your Appointment</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="reveal" id="gallery" style="background:var(--warm);">
+  <div class="gallery-head">
+    <span class="section-label">Portfolio</span>
+    <h2 class="section-title">Our Work Speaks</h2>
+    <p class="section-sub" style="margin:0 auto;">A glimpse of the transformations created at Gloss &amp; Grace.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><div class="gallery-item-inner g1"></div><div class="gallery-label">Bridal Makeup</div></div>
+    <div class="gallery-item"><div class="gallery-item-inner g2"></div><div class="gallery-label">Hair Color</div></div>
+    <div class="gallery-item"><div class="gallery-item-inner g3"></div><div class="gallery-label">Nail Art</div></div>
+    <div class="gallery-item"><div class="gallery-item-inner g4"></div><div class="gallery-label">Skin Glow</div></div>
+    <div class="gallery-item"><div class="gallery-item-inner g5"></div><div class="gallery-label">Hair Styling</div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section reveal" id="reviews">
+  <div class="reviews-head">
+    <span class="section-label">Client Love</span>
+    <h2 class="section-title">What They Say</h2>
+    <p class="section-sub">Loved your experience at Gloss &amp; Grace? Share it with the world — your kind words mean everything to us.</p>
+  </div>
+
+  <div class="review-form-card">
+    <h3>Leave a Review ✦</h3>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" id="r-name" placeholder="Your name"/>
+    </div>
+    <div class="star-rating-wrap">
+      <span class="star-rating-label">Your Rating</span>
+      <div class="star-row" id="starRow">
+        <button class="star-btn" data-v="1" onclick="pickStar(1)">★</button>
+        <button class="star-btn" data-v="2" onclick="pickStar(2)">★</button>
+        <button class="star-btn" data-v="3" onclick="pickStar(3)">★</button>
+        <button class="star-btn" data-v="4" onclick="pickStar(4)">★</button>
+        <button class="star-btn" data-v="5" onclick="pickStar(5)">★</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Your Review</label>
+      <textarea id="r-msg" placeholder="Tell us about your experience at Gloss &amp; Grace…"></textarea>
+    </div>
+    <button class="review-submit-btn" onclick="submitReview()">Submit Review ✦</button>
+  </div>
+
+  <div class="reviews-display">
+    <div id="r-empty" class="reviews-empty">✦ No reviews yet — be the first to leave one!</div>
+    <div id="r-list" class="reviews-list" style="display:none;"></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking reveal" id="booking">
+  <div class="booking-wrap">
+    <div class="booking-text">
+      <span class="section-label">Appointments</span>
+      <h2 class="section-title">Book Your<br/><em>Beauty Session</em></h2>
+      <p class="section-sub">Reserve your spot at Gloss &amp; Grace and step into a world of luxury beauty care. Same-day appointments available.</p>
+      <div class="booking-hours">
+        <h3 class="hours-title">Opening Hours</h3>
+        <div class="hours-row"><span>Monday – Sunday</span><span>10:30 AM – 8:00 PM</span></div>
+      </div>
+      <div class="contact-items">
+        <div class="contact-item"><div class="icon">📞</div><span><a href="tel:+917505158109" style="color:inherit;text-decoration:none;">+91 75051 58109</a></span></div>
+        <div class="contact-item"><div class="icon">📍</div><span>Mohanpur Road, Opp. Neha Dental Clinic, Nakatiya, Bareilly</span></div>
+        <div class="contact-item"><div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5.5" stroke="#C9837A" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" stroke="#C9837A" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.1" fill="#C9837A"/></svg></div><span><a href="https://instagram.com/GLOSS_N_GRACE_SALON_BY_DEEKSHA" target="_blank" style="color:inherit;text-decoration:none;">@GLOSS_N_GRACE_SALON_BY_DEEKSHA</a></span></div>
+      </div>
+    </div>
+    <div class="booking-form">
+      <h3>Reserve Your Spot</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Your first name"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Your last name"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 00000 00000"/>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@example.com"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Service</label>
+          <select>
+            <option value="">Select service</option>
+            <option>Makeup &amp; Beauty</option>
+            <option>Hair Styling</option>
+            <option>Skin Treatment</option>
+            <option>Nail Art &amp; Care</option>
+            <option>Bridal Package</option>
+            <option>Threading &amp; Waxing</option>
+            <option>Salon Training</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Artist</label>
+          <select>
+            <option value="deeksha">DeeKsha Singh</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date"/>
+        </div>
+        <div class="form-group">
+          <label>Time Slot</label>
+          <select>
+            <option value="">Choose time</option>
+            <option>10:30 AM</option>
+            <option>11:00 AM</option>
+            <option>11:30 AM</option>
+            <option>12:00 PM</option>
+            <option>1:00 PM</option>
+            <option>2:00 PM</option>
+            <option>3:00 PM</option>
+            <option>4:00 PM</option>
+            <option>5:00 PM</option>
+            <option>6:00 PM</option>
+            <option>7:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Special Requests</label>
+        <textarea placeholder="Anything specific you'd like us to know…"></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('Booking confirmed! Gloss &amp; Grace will call you shortly to confirm your appointment. ✨')">Confirm Appointment ✦</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo-wrap">
+        <svg width="32" height="32" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="19" cy="19" r="18.5" fill="#C9837A"/>
+          <path d="M11.5 19.5c0-4.142 3.358-7.5 7.5-7.5s7.5 3.358 7.5 7.5v1.5H22v-1.5a3 3 0 10-6 0v7a3 3 0 006 0v-1h-2.5v-2.5H26.5v3.5c0 4.142-3.358 7.5-7.5 7.5s-7.5-3.358-7.5-7.5v-7z" fill="white"/>
+        </svg>
+        <span class="footer-logo-wordmark">Gloss &amp; <span>Grace</span></span>
+      </a>
+      <p>A premium beauty destination where expertise meets elegance. Transforming looks and elevating confidence, every single day.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul class="footer-links">
+        <li><a href="#services">Makeup &amp; Beauty</a></li>
+        <li><a href="#services">Hair Styling</a></li>
+        <li><a href="#services">Skin Treatments</a></li>
+        <li><a href="#services">Nail Art</a></li>
+        <li><a href="#services">Bridal Packages</a></li>
+        <li><a href="#services">Salon Training</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#team">Our Artist</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#booking">Book Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Hours &amp; Info</h5>
+      <ul class="footer-links">
+        <li><a href="#">Mon–Sun: 10:30 AM – 8:00 PM</a></li>
+        <li><a href="tel:+917505158109">+91 75051 58109</a></li>
+        <li><a href="#">Mohanpur Road, Opp. Neha Dental Clinic, Nakatiya, Bareilly</a></li>
+        <li><a href="#reviews">Leave a Review</a></li>
+        <li><a href="#booking">Book Appointment</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Gloss &amp; Grace. All rights reserved.</span>
+    <div class="footer-social">
+      <a href="https://instagram.com/GLOSS_N_GRACE_SALON_BY_DEEKSHA" target="_blank" class="social-link" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/></svg></a>
+      <a href="tel:+917505158109" class="social-link" title="Call Us">📞</a>
+      <a href="https://wa.me/917505158109" target="_blank" class="social-link" title="WhatsApp">wa</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Scroll reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const revObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => revObs.observe(el));
+
+  // ── Sticky nav shrink ──
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('nav');
+    nav.style.padding = window.scrollY > 60 ? '14px 60px' : '22px 60px';
+  });
+
+  // ── Min date for booking ──
+  const dateInput = document.querySelector('input[type="date"]');
+  if (dateInput) {
+    dateInput.setAttribute('min', new Date().toISOString().split('T')[0]);
+  }
+
+  // ── Star rating ──
+  let chosenStars = 0;
+
+  function pickStar(val) {
+    chosenStars = val;
+    document.querySelectorAll('.star-btn').forEach((btn, i) => {
+      btn.classList.toggle('lit', i < val);
+    });
+  }
+
+  // Hover preview
+  document.querySelectorAll('.star-btn').forEach((btn) => {
+    const v = parseInt(btn.dataset.v);
+    btn.addEventListener('mouseenter', () => {
+      document.querySelectorAll('.star-btn').forEach((b, i) => {
+        b.style.color = i < v ? 'var(--gold)' : '';
+      });
+    });
+    btn.addEventListener('mouseleave', () => {
+      document.querySelectorAll('.star-btn').forEach((b, i) => {
+        b.style.color = i < chosenStars ? 'var(--gold)' : '';
+      });
+    });
+  });
+
+  // ── Review submission ──
+  const reviewStore = [];
+
+  function submitReview() {
+    const name = document.getElementById('r-name').value.trim();
+    const msg  = document.getElementById('r-msg').value.trim();
+
+    if (!name)        { alert('Please enter your name.'); return; }
+    if (!chosenStars) { alert('Please select a star rating.'); return; }
+    if (!msg)         { alert('Please write your review.'); return; }
+
+    reviewStore.unshift({
+      name,
+      stars: chosenStars,
+      msg,
+      date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+    });
+
+    // Reset
+    document.getElementById('r-name').value = '';
+    document.getElementById('r-msg').value  = '';
+    chosenStars = 0;
+    document.querySelectorAll('.star-btn').forEach(b => { b.classList.remove('lit'); b.style.color = ''; });
+
+    renderReviews();
+
+    // Smooth scroll to reviews list
+    document.getElementById('r-list').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function renderReviews() {
+    const empty = document.getElementById('r-empty');
+    const list  = document.getElementById('r-list');
+
+    if (reviewStore.length === 0) {
+      empty.style.display = 'block';
+      list.style.display  = 'none';
+      return;
+    }
+
+    empty.style.display = 'none';
+    list.style.display  = 'grid';
+    list.innerHTML = reviewStore.map(r => `
+      <div class="review-card">
+        <div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
+        <p class="review-card-text">"${escHtml(r.msg)}"</p>
+        <div class="review-author-row">
+          <div class="review-avatar">${r.name.charAt(0).toUpperCase()}</div>
+          <div>
+            <div class="review-author-name">${escHtml(r.name)}</div>
+            <div class="review-author-date">${r.date}</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function escHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+</script>
+</body>
+</html>
